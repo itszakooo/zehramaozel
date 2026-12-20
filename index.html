@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Zehrammm💗</title>
+<style>
+    .heart-link,
+.heart-link:visited,
+.heart-link:hover,
+.heart-link:active{
+    text-decoration: none;
+    color: inherit;
+    outline: none;
+    border: none;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle at top, #1a001f, #000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:20px;
+    opacity:0.8;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    background: linear-gradient(45deg,#ff0055,#ff66cc);
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #ff66cc;
+}
+
+.heart{
+    position:absolute;
+    color:#ff3366;
+    font-size:20px;
+    animation: float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    20%{opacity:1;}
+    100%{
+        transform:translateY(-10vh) scale(1.2);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>𝓩𝓮𝓱𝓻𝓪𝓶𝓶𝓶💗</a>
+ </h1>
+    <p id="text">‹𝟹</p>
+    <button onclick="changeText()">🤍</button>
+</div>
+
+<script>
+const texts = [
+ "𝓩𝓮𝓱𝓻𝓪𝓶𝓶𝓶",
+    "Ağıllımmm",
+    "Aşkımmm",
+    "Ömrümmm",
+    "Şirinimmm",
+    "Canımmm",
+    "Birdənəmmmm",
+    "Həyatımmmm",
+    "Yavrummmm",
+    "Şekerimmmm",
+    "Balammm",
+    "Bitanemmmm",
+];
+
+
+function changeText(){
+    const t = document.getElementById("text");
+    const r = Math.floor(Math.random()*texts.length);
+    t.innerText = texts[r];
+}
+
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+10) + "px";
+    heart.style.animationDuration = (Math.random()*3+4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},7000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
